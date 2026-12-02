@@ -14,7 +14,6 @@ import { CHAPTER_FOUR } from '../config/event';
  * Sections:
  * 1. Hero video (shared with the home page, same as the other chapters)
  * 2. Opening text
- * 2b. Edge-to-edge landscape image
  * 3. Event — details left, key art right, with ticket CTAs
  * 4. Terms and Conditions (event-specific)
  * 5. Reserve an Experience form
@@ -146,27 +145,6 @@ const FourthChapter = () => {
           <h2 className="featured-title">Art. Architecture. Performance.</h2>
           <p className="featured-description">Songs of the Stone is Inkpot's journey into art, heritage, and the spaces between.</p>
         </div>
-      </section>
-
-      {/* ========== 2b. EDGE-TO-EDGE LANDSCAPE IMAGE ==========
-          Breaks the hard white-to-linen seam between the opening text and
-          the event section below (same role this section plays on
-          Third Chapter). */}
-      <section className="sc-landscape-section">
-        <motion.div
-          className="sc-landscape-container"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-        >
-          <img
-            src="/chapter_4/banner-landscape.jpg"
-            alt="The Grand Sitar Ensemble, led by Pt. Purbayan Chatterjee — Qutub Minar"
-            className="sc-landscape-image sc-no-crop"
-            loading="lazy"
-          />
-        </motion.div>
       </section>
 
       {/* ========== 3. EVENT — details left, key art right ========== */}

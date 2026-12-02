@@ -54,14 +54,6 @@ const ArtistSection = () => {
   return (
     <section className="artist-section" id="artists" ref={sectionRef}>
       <div className="artist-section-header">
-        <motion.span
-          className="artist-label"
-          initial={{ opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          THE ENSEMBLE
-        </motion.span>
         <motion.h2
           className="artist-heading"
           initial={{ opacity: 0, y: 20 }}
