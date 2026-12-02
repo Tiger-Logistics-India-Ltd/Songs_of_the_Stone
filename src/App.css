@@ -9073,42 +9073,50 @@ body:not(.landing-page) .about {
 
 @media (max-width: 768px) {
   /* ── Event block ────────────────────────────────────────────────────── */
-  .third-chapter-page .events-grid {
+  .third-chapter-page .events-grid,
+  .fourth-chapter-page .events-grid {
     gap: 2rem;
   }
 
-  .third-chapter-page .event-title {
+  .third-chapter-page .event-title,
+  .fourth-chapter-page .event-title {
     font-size: clamp(1.9rem, 8vw, 2.5rem);
     line-height: 1.15;
   }
 
-  .third-chapter-page .event-subtitle {
+  .third-chapter-page .event-subtitle,
+  .fourth-chapter-page .event-subtitle {
     font-size: 1.05rem;
   }
 
-  .third-chapter-page .event-description {
+  .third-chapter-page .event-description,
+  .fourth-chapter-page .event-description {
     font-size: 0.92rem;
     line-height: 1.8;
     text-align: left;
   }
 
   /* The portrait poster shouldn't run the full height of a phone screen */
-  .third-chapter-page .event-video-container {
+  .third-chapter-page .event-video-container,
+  .fourth-chapter-page .event-video-container {
     max-width: 340px;
     margin: 0 auto;
   }
 
-  .third-chapter-page .event-video {
+  .third-chapter-page .event-video,
+  .fourth-chapter-page .event-video {
     max-height: none;
   }
 
   /* "Book Tickets on District" needs more room than the shared 70% rule gives */
-  .third-chapter-page .event-cta {
+  .third-chapter-page .event-cta,
+  .fourth-chapter-page .event-cta {
     max-width: 360px;
     gap: 0.7rem;
   }
 
-  .third-chapter-page .event-cta .event-btn {
+  .third-chapter-page .event-cta .event-btn,
+  .fourth-chapter-page .event-cta .event-btn {
     width: 100%;
     padding: 0.9rem 1rem;
     font-size: 0.78rem;
@@ -9212,7 +9220,8 @@ body:not(.landing-page) .about {
     letter-spacing: 2.4px;
   }
 
-  .third-chapter-page .event-cta .event-btn {
+  .third-chapter-page .event-cta .event-btn,
+  .fourth-chapter-page .event-cta .event-btn {
     font-size: 0.72rem;
     letter-spacing: 0.4px;
   }
@@ -9229,7 +9238,7 @@ body:not(.landing-page) .about {
 }
 
 /* ==========================================================================
-   BOX SIZING — Chapter 3 / feature section
+   BOX SIZING — Chapter 3 / Chapter 4 / feature section
    This project has no global `box-sizing: border-box`, so the default
    content-box applies: any element with `width: 100%` AND horizontal padding
    ends up wider than its parent by the padding, which pushed the page wider
@@ -9258,19 +9267,24 @@ body:not(.landing-page) .about {
 .tc-terms-list,
 .third-chapter-page .event-cta,
 .third-chapter-page .event-cta .event-btn,
-.third-chapter-page .event-video-container {
+.third-chapter-page .event-video-container,
+.fourth-chapter-page .event-cta,
+.fourth-chapter-page .event-cta .event-btn,
+.fourth-chapter-page .event-video-container {
   box-sizing: border-box;
 }
 
-/* Centre the ticket / interest buttons on the Third Chapter event block.
+/* Centre the ticket / interest buttons on the event block.
    The shared rule left-aligns the wrapper, which reads as a misalignment
    once the buttons are full width. */
 @media (max-width: 768px) {
-  .third-chapter-page .event-cta-section {
+  .third-chapter-page .event-cta-section,
+  .fourth-chapter-page .event-cta-section {
     justify-content: center;
   }
 
-  .third-chapter-page .event-cta {
+  .third-chapter-page .event-cta,
+  .fourth-chapter-page .event-cta {
     margin-left: auto;
     margin-right: auto;
   }
@@ -9289,7 +9303,8 @@ body:not(.landing-page) .about {
    to be undone in full — overriding only max-width and margin left the
    left: 50% behind, which shifted the poster off centre. */
 @media (max-width: 767px) {
-  .third-chapter-page .event-video-container {
+  .third-chapter-page .event-video-container,
+  .fourth-chapter-page .event-video-container {
     position: static;
     left: auto;
     right: auto;
@@ -9302,7 +9317,9 @@ body:not(.landing-page) .about {
 }
 
 /* ==========================================================================
-   THIRD CHAPTER — event CTA sizing and placement
+   THIRD / FOURTH CHAPTER — event CTA sizing and placement
+   Both pages share the identical "ticket CTA + portrait poster" event
+   section markup, so they share these fixes too.
    ========================================================================== */
 
 /* Desktop: the text column is ~530px, but the two buttons at the shared
@@ -9311,22 +9328,26 @@ body:not(.landing-page) .about {
    void above them, because the tall portrait poster spans both rows and the
    buttons sit in the second one. */
 @media (min-width: 769px) {
-  .third-chapter-page .events-grid {
+  .third-chapter-page .events-grid,
+  .fourth-chapter-page .events-grid {
     grid-template-rows: auto 1fr;
     row-gap: 2rem;
   }
 
-  .third-chapter-page .event-cta-section {
+  .third-chapter-page .event-cta-section,
+  .fourth-chapter-page .event-cta-section {
     align-self: start;
     margin-top: 0;
   }
 
-  .third-chapter-page .event-cta {
+  .third-chapter-page .event-cta,
+  .fourth-chapter-page .event-cta {
     gap: 12px;
     flex-wrap: nowrap;
   }
 
-  .third-chapter-page .event-cta .event-btn {
+  .third-chapter-page .event-cta .event-btn,
+  .fourth-chapter-page .event-cta .event-btn {
     padding: 0.85rem 1.7rem;
     font-size: 0.8rem;
     letter-spacing: 0.8px;
@@ -9336,12 +9357,14 @@ body:not(.landing-page) .about {
 
 /* Mobile: smaller, less chunky buttons in a narrower stack */
 @media (max-width: 768px) {
-  .third-chapter-page .event-cta {
+  .third-chapter-page .event-cta,
+  .fourth-chapter-page .event-cta {
     max-width: 290px;
     gap: 0.6rem;
   }
 
-  .third-chapter-page .event-cta .event-btn {
+  .third-chapter-page .event-cta .event-btn,
+  .fourth-chapter-page .event-cta .event-btn {
     width: 100%;
     padding: 0.72rem 1rem;
     font-size: 0.72rem;
@@ -9350,25 +9373,29 @@ body:not(.landing-page) .about {
 }
 
 @media (max-width: 380px) {
-  .third-chapter-page .event-cta {
+  .third-chapter-page .event-cta,
+  .fourth-chapter-page .event-cta {
     max-width: 260px;
   }
 
-  .third-chapter-page .event-cta .event-btn {
+  .third-chapter-page .event-cta .event-btn,
+  .fourth-chapter-page .event-cta .event-btn {
     padding: 0.68rem 0.8rem;
     font-size: 0.68rem;
     letter-spacing: 0.4px;
   }
 }
 
-/* Third Chapter poster on mobile: breathing room at the sides, square corners */
+/* Poster on mobile: breathing room at the sides, square corners */
 @media (max-width: 767px) {
-  .third-chapter-page .event-video-container {
+  .third-chapter-page .event-video-container,
+  .fourth-chapter-page .event-video-container {
     padding: 0 22px;
     border-radius: 0;
   }
 
-  .third-chapter-page .event-video {
+  .third-chapter-page .event-video,
+  .fourth-chapter-page .event-video {
     border-radius: 0;
   }
 }

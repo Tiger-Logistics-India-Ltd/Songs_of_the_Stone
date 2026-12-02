@@ -2,14 +2,15 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
-import { CHAPTER_THREE } from '../config/event';
+import { CHAPTER_FOUR } from '../config/event';
 
 /**
  * Upcoming Event Section (Home)
  *
- * Announces the next chapter — Amrita Kaur, Dusk to Dawn.
- * The supplied key art already carries the artist name and title, so nothing
- * is overlaid on it; the date, venue and CTA sit in an editorial band below.
+ * Announces the next chapter — The Grand Sitar Ensemble, Pt. Purbayan
+ * Chatterjee. The supplied key art already carries the artist name and
+ * title, so nothing is overlaid on it; the date, venue and CTAs sit in an
+ * editorial band below.
  *
  * Landscape key art on desktop, portrait key art on mobile (the landscape
  * lock-up becomes unreadable below ~700px).
@@ -25,8 +26,8 @@ const UpcomingEvent = () => {
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.7 }}
       >
-        <span className="ue-label">{CHAPTER_THREE.chapter}</span>
-        <h2 className="ue-heading">{CHAPTER_THREE.title}</h2>
+        <span className="ue-label">{CHAPTER_FOUR.chapter}</span>
+        <h2 className="ue-heading">{CHAPTER_FOUR.title}</h2>
       </motion.div>
 
       <motion.div
@@ -35,15 +36,15 @@ const UpcomingEvent = () => {
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.9, delay: 0.15 }}
       >
-        <Link to="/third-chapter" className="ue-banner-link" aria-label="About the Event — Amrita Kaur, Dusk to Dawn">
+        <Link to="/fourth-chapter" className="ue-banner-link" aria-label="About the Event — The Grand Sitar Ensemble, Pt. Purbayan Chatterjee">
           <picture>
             <source
               media="(max-width: 700px)"
-              srcSet="/chapter_3/new_hero_poster_chapter_3.jpg"
+              srcSet="/chapter_4/hero-poster.jpg"
             />
             <img
-              src="/chapter_3/new_hero_poster_chap_3_landscape.jpeg"
-              alt="Amrita Kaur — From Dusk to Dawn, Songs of the Stone by Inkpot India"
+              src="/chapter_4/banner-landscape.jpg"
+              alt="Pt. Purbayan Chatterjee — The Grand Sitar Ensemble, Songs of the Stone by Inkpot India"
               className="ue-banner-img"
               width="1600"
               height="900"
@@ -62,20 +63,12 @@ const UpcomingEvent = () => {
       >
         <div className="ue-meta-items">
           <div className="ue-meta-item">
-            <span className="ue-meta-key">{CHAPTER_THREE.sunset.label}</span>
-            <span className="ue-meta-val">
-              {CHAPTER_THREE.sunset.date} &middot; {CHAPTER_THREE.sunset.time}
-            </span>
-          </div>
-          <div className="ue-meta-item">
-            <span className="ue-meta-key">{CHAPTER_THREE.sunrise.label}</span>
-            <span className="ue-meta-val">
-              {CHAPTER_THREE.sunrise.date} &middot; {CHAPTER_THREE.sunrise.time}
-            </span>
+            <span className="ue-meta-key">When</span>
+            <span className="ue-meta-val">{CHAPTER_FOUR.dateLong}</span>
           </div>
           <div className="ue-meta-item">
             <span className="ue-meta-key">Where</span>
-            <span className="ue-meta-val">{CHAPTER_THREE.venue}</span>
+            <span className="ue-meta-val">{CHAPTER_FOUR.venue}</span>
           </div>
         </div>
       </motion.div>
@@ -89,14 +82,22 @@ const UpcomingEvent = () => {
       >
         <h3 className="ue-description-heading">Description</h3>
         <p className="ue-description">
-          Internationally acclaimed music sensation, Amrita Kaur, comes to Delhi for Chapter 3 of
-          Songs of the Stone&mdash;a rare, sensory and contemplative musical experience set within one
-          of the city&rsquo;s most evocative heritage spaces. Unfolding across two extraordinary
-          moments at sunset and sunrise, it brings together two distinct concerts, each with its own
-          setlist, mood and rhythm.
+          Legendary sitar maestro Purbayan Chatterjee leads a grand ensemble of sitar players and
+          additional musicians for Chapter 4 of Songs of the Stone, presented as part of the India
+          Biennale 2026. Set against the illuminated splendour of the Qutub Minar, the evening
+          brings together the richness of Indian classical music, the artistry of the sitar and
+          the collective energy of a large-scale ensemble.
         </p>
         <div className="ue-actions">
-          <Link to={CHAPTER_THREE.path} className="ue-cta">
+          <a
+            href={CHAPTER_FOUR.ticketUrl}
+            className="ue-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book Tickets on District <span className="ue-cta-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <Link to={CHAPTER_FOUR.path} className="ue-cta ue-cta-ghost">
             Learn More About the Event <span className="ue-cta-arrow" aria-hidden="true">&rarr;</span>
           </Link>
         </div>
