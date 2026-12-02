@@ -35,6 +35,7 @@ const Footer = () => {
                 <li><Link to="/first-chapter" className="footer-nav-link">Chapter One — Mehtab Ali Niazi</Link></li>
                 <li><Link to="/second-chapter" className="footer-nav-link">Chapter Two — Rakesh Chaurasia</Link></li>
                 <li><Link to="/third-chapter" className="footer-nav-link">Chapter Three — Amrita Kaur</Link></li>
+                <li><Link to="/fourth-chapter" className="footer-nav-link">Chapter Four — Purbayan Chatterjee</Link></li>
               </ul>
             </nav>
           </div>

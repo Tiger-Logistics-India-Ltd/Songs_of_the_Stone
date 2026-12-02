@@ -76,11 +76,19 @@ const Navigation = () => {
       image: '/chapter_3/gallery/potrait/66.png',
       date: '11 Oct 2026',
       description: 'Amrita Kaur, from dusk to dawn — two concerts at sunset and sunrise, both on 11 October.'
+    },
+    {
+      id: 'fourth-chapter',
+      title: 'Fourth Chapter',
+      path: '/fourth-chapter',
+      image: '/chapter_4/hero-poster.jpg',
+      date: '20 Dec 2026',
+      description: 'The Grand Sitar Ensemble, led by Pt. Purbayan Chatterjee at Qutub Minar.'
     }
   ];
   
   // Check if current page should have transparent navbar (home or first-chapter or second-chapter)
-  const isTransparentPage = location.pathname === '/' || location.pathname === '/first-chapter' || location.pathname === '/second-chapter' || location.pathname === '/third-chapter';
+  const isTransparentPage = location.pathname === '/' || location.pathname === '/first-chapter' || location.pathname === '/second-chapter' || location.pathname === '/third-chapter' || location.pathname === '/fourth-chapter';
   
   /**
    * Effect to handle scroll position changes using custom hook

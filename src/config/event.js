@@ -21,3 +21,16 @@ export const CHAPTER_THREE = {
   ticketUrl:
     'https://www.district.in/events/amrita-kaur-dusk-to-dawn-songs-of-the-stone-2026-buy-tickets',
 };
+
+export const CHAPTER_FOUR = {
+  chapter: 'The Fourth Chapter',
+  artist: 'Pt. Purbayan Chatterjee',
+  title: 'The Grand Sitar Ensemble — Pt. Purbayan Chatterjee',
+  dateShort: '20 Dec 2026',
+  dateLong: 'Sun, 20 Dec 2026',
+  city: 'Delhi',
+  venue: 'Qutub Minar, New Delhi',
+  path: '/fourth-chapter',
+  ticketUrl:
+    'https://www.district.in/events/the-grand-sitar-ensemble-led-by-purbayan-chatterjee-qutub-minar-at-india-art-biennale-2026-buy-tickets',
+};

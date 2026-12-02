@@ -6507,16 +6507,59 @@ body:not(.landing-page) .about {
   line-height: 1.15;
 }
 
-.chapter-showcase-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  max-width: 1200px;
+.chapter-showcase-scroll-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 2rem;
+  gap: 0.5rem;
+}
+
+.chapter-showcase-scroll-btn {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--primary-brown);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 300;
+  transition: all 0.3s ease;
+  z-index: 2;
+  opacity: 0.6;
+}
+
+.chapter-showcase-scroll-btn:hover {
+  opacity: 1;
+  color: var(--primary-red);
+}
+
+.chapter-showcase-grid {
+  display: flex;
+  flex: 1;
+  gap: 32px;
+  margin: 0;
+  padding: 0.5rem 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.chapter-showcase-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .chapter-showcase-card {
+  flex: 0 0 340px;
+  scroll-snap-align: start;
   background: #faf9f6;
   overflow: hidden;
   border: 1px solid rgba(180, 148, 100, 0.15);
@@ -6624,8 +6667,18 @@ body:not(.landing-page) .about {
 /* Mobile */
 @media (max-width: 768px) {
   .chapter-showcase-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
+    padding: 0.5rem 1.25rem;
+  }
+
+  .chapter-showcase-card {
+    flex-basis: 82vw;
+  }
+
+  .chapter-showcase-scroll-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.6rem;
   }
 
   .chapter-card-image-wrap {
@@ -8413,6 +8466,16 @@ body:not(.landing-page) .about {
 
 .third-chapter-page .events,
 .third-chapter-page .partners-section {
+  background: transparent;
+}
+
+.fourth-chapter-page {
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--bg-linen);
+}
+
+.fourth-chapter-page .events {
   background: transparent;
 }
 
