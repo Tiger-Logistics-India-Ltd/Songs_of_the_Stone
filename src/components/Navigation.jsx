@@ -201,7 +201,7 @@ const Navigation = () => {
               className={`nav-expanded-panel ${desktopExpOpen ? 'open' : ''}`}
               role="menu"
             >
-              <div className="nav-expanded-inner">
+              <div className="nav-expanded-inner nav-chapters-inner">
                 {chapterDropdownItems.map((chapter) => (
                   <Link
                     key={chapter.id}
@@ -317,15 +317,11 @@ const Navigation = () => {
               </svg>
             </button>
             <div className={`mobile-dropdown-items ${mobileExpOpen ? 'open' : ''}`}>
-              <Link to="/third-chapter" className="mobile-submenu-item" onClick={closeMobile}>
-                Third Chapter
-              </Link>
-              <Link to="/second-chapter" className="mobile-submenu-item" onClick={closeMobile}>
-                Second Chapter
-              </Link>
-              <Link to="/first-chapter" className="mobile-submenu-item" onClick={closeMobile}>
-                First Chapter
-              </Link>
+              {chapterDropdownItems.map((chapter) => (
+                <Link key={chapter.id} to={chapter.path} className="mobile-submenu-item" onClick={closeMobile}>
+                  {chapter.title}
+                </Link>
+              ))}
             </div>
           </div>
 

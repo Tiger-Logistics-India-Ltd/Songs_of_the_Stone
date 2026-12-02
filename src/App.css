@@ -5697,6 +5697,13 @@ body:not(.landing-page) .about {
   gap: 1.2rem;
 }
 
+/* Chapters panel: card count grows over time (now 4), so size columns to
+   content instead of a fixed count — a fixed repeat(3,...) left the 4th
+   chapter wrapping onto its own mostly-empty row. */
+.nav-chapters-inner {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
 .chapter-dropdown-card {
   display: flex;
   flex-direction: row;

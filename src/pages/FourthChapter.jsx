@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import ContactSection from '../components/ContactSection';
@@ -12,7 +12,7 @@ import { CHAPTER_FOUR } from '../config/event';
  * "Register Your Interest" contact form.
  *
  * Sections:
- * 1. Hero (static key art — no video asset for this chapter yet)
+ * 1. Hero video (shared with the home page, same as the other chapters)
  * 2. Opening text
  * 3. Event — details left, key art right, with ticket CTAs
  * 4. Terms and Conditions (event-specific)
@@ -36,6 +36,59 @@ const FourthChapter = () => {
     window.scrollTo(0, 0);
   }, []);
 
+  // ========== HERO VIDEO ==========
+  const videoRef = useRef(null);
+
+  // Parallax drift on the hero video
+  useEffect(() => {
+    const handleScroll = () => {
+      if (videoRef.current) {
+        videoRef.current.style.transform = `translateY(${window.scrollY * 0.5}px)`;
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Force autoplay (mobile browsers need every one of these)
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    video.setAttribute('playsinline', 'playsinline');
+    video.setAttribute('webkit-playsinline', 'webkit-playsinline');
+    video.setAttribute('muted', 'muted');
+    video.volume = 0;
+    video.load();
+
+    let cancelled = false;
+    const forcePlay = async () => {
+      if (cancelled) return;
+      try {
+        video.muted = true;
+        video.volume = 0;
+        await video.play();
+      } catch {
+        setTimeout(forcePlay, 50);
+      }
+    };
+    forcePlay();
+
+    const playOnReady = () => { if (video.paused) forcePlay(); };
+    video.addEventListener('loadeddata', playOnReady);
+    video.addEventListener('canplay', playOnReady);
+
+    return () => {
+      cancelled = true;
+      video.removeEventListener('loadeddata', playOnReady);
+      video.removeEventListener('canplay', playOnReady);
+    };
+  }, []);
+
   const imageVariants = {
     hidden: { opacity: 0, scale: 0.9 },
     visible: { opacity: 1, scale: 1, transition: { duration: 1.2, delay: 0.4, ease: 'easeOut' } },
@@ -52,12 +105,22 @@ const FourthChapter = () => {
 
   return (
     <div className="fourth-chapter-page">
-      {/* ========== 1. HERO (static key art) ========== */}
+      {/* ========== 1. HERO VIDEO ========== */}
       <section id="fc4-home" className="hero-featured">
-        <img
-          src="/chapter_4/banner-landscape.jpg"
-          alt="The Grand Sitar Ensemble, led by Pt. Purbayan Chatterjee — Qutub Minar"
+        <video
+          ref={videoRef}
+          src="/Hero_Banner_Video/homapage.mp4"
           className="hero-featured-img"
+          autoPlay
+          muted
+          playsInline
+          loop
+          preload="auto"
+          webkit-playsinline="true"
+          x5-playsinline="true"
+          x5-video-player-type="h5"
+          x5-video-player-fullscreen="false"
+          x-webkit-airplay="true"
         />
         <div className="hero-text-overlay">
           <h1 className="hero-chapter-text">THE FOURTH CHAPTER</h1>
@@ -196,7 +259,7 @@ const FourthChapter = () => {
         heading="Register Your Interest"
         submitLabel="Submit"
         eventName={CHAPTER_FOUR.title}
-        image="/chapter_4/hero-poster.jpg"
+        image="/Contact_us_form/contact_us_form.jpeg"
         description={
           <>
             One evening, one ensemble &mdash; the sitar at the Qutub Minar on 20 December.
