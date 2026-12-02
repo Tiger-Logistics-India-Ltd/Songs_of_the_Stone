@@ -9367,7 +9367,7 @@ body:not(.landing-page) .about {
   .third-chapter-page .event-cta,
   .fourth-chapter-page .event-cta {
     max-width: 290px;
-    gap: 0.6rem;
+    gap: 1rem;
   }
 
   .third-chapter-page .event-cta .event-btn,
@@ -9376,6 +9376,12 @@ body:not(.landing-page) .about {
     padding: 0.72rem 1rem;
     font-size: 0.72rem;
     letter-spacing: 0.6px;
+    margin-bottom: 1rem;
+  }
+
+  .third-chapter-page .event-cta .event-btn:last-child,
+  .fourth-chapter-page .event-cta .event-btn:last-child {
+    margin-bottom: 0;
   }
 }
 
